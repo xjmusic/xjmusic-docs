@@ -12,6 +12,9 @@ import '/js/cookieconsent.umd.js';
  * page is read) needs no answer: it keeps no cookie and no id. A Global
  * Privacy Control signal is a no inside Signal, whatever is accepted here.
  *
+ * Journeys are the one category: Signal is the site's only analytics, and
+ * there is no Google Analytics here.
+ *
  * This site has no privacy page of its own: the links go to the studio's.
  */
 
@@ -36,9 +39,6 @@ CookieConsent.run({
     page_scripts: true,
 
     categories: {
-        analytics: {
-            enabled: true,
-        },
         journeys: {
             enabled: false,
             readOnly: false
@@ -54,7 +54,7 @@ CookieConsent.run({
             en: {
                 consentModal: {
                     title: 'We Value Your Privacy',
-                    description: 'To provide you with the best experience on our website, we use cookies to measure our performance and improve our content. By clicking "Accept All", you agree to the storing of cookies on your device. Accepting also lets this browser be remembered across our own sites and games, so we can see how people find their way between them; that stays off unless you accept it. You can customize your cookie preferences by selecting "Manage Settings". For more information, please visit our <a href="https://outrightmental.com/privacy/">Privacy Policy</a>.',
+                    description: 'We count how far each page is read with our own first-party measurement, which keeps no cookie and no identifier. Accepting lets this browser be remembered across our own sites and games, so we can see how people find their way between them; that stays off unless you accept it. You can choose by selecting "Manage Individual preferences". For more information, please visit our <a href="https://outrightmental.com/privacy/">Privacy Policy</a>.',
                     acceptAllBtn: 'Accept all',
                     acceptNecessaryBtn: 'Reject all',
                     showPreferencesBtn: 'Manage Individual preferences'
@@ -67,13 +67,8 @@ CookieConsent.run({
                     closeIconLabel: 'Close modal',
                     sections: [
                         {
-                            title: 'No Personally Identifiable Information',
-                            description: 'We use cookies only to measure our performance and improve our content in order to provide you with the best experience on our website'
-                        },
-                        {
-                            title: 'Performance and Analytics',
-                            description: 'These cookies collect information about how you use our website. All of the data is anonymized and cannot be used to identify you.',
-                            linkedCategory: 'analytics'
+                            title: 'How Far Each Page Is Read',
+                            description: 'Our own first-party measurement, kept in our own account, counts how far each page is read. It keeps no cookie and no identifier, so it needs no answer. We use no Google Analytics and no third-party analytics.'
                         },
                         {
                             title: 'Journeys Between Our Sites',
