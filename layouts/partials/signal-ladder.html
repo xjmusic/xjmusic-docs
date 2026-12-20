@@ -1,8 +1,9 @@
 {{- /*
     signal-ladder: the backbone of the site's depth measurement, in HTML alone.
-    One 1×1 image every 200 px down the page (the first is the view, the rest
-    load lazily as the reader nears them) and one at its foot, which Signal's
-    server counts with no script, no cookie and no id. signal.js is enrichment
+    One rung every 200 px down the page (the first image is the view and the
+    first fourteen rungs in one request, b=0-13; the rungs below it load lazily
+    as the reader nears them, one image each) and one image at its foot, which
+    Signal's server counts with no script, no cookie and no id. signal.js is enrichment
     on top: on a page with this ladder it sends no depth of its own.
 
     The Relearn theme scrolls #R-body-inner, not the window, so a ladder in
