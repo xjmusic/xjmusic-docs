@@ -1,9 +1,20 @@
 {{- /*
-  The depth ladder (sdk/web/ladder.mjs), as a Hugo partial: one 1×1 image every
-  200 px down the page, counted by Signal's server with no script.
+  The depth ladder (sdk/web/ladder.mjs), as a Hugo partial: 1×1 images down
+  the page, one rung every 200 px, counted by Signal's server with no script.
+  The first loads with the page and counts rungs 0 to 13 in one request
+  (`b=0-13`), the rungs Chrome fetches at load anyway; each rung below it is
+  lazy and its own request, and the end is apart (sdk/web/ladder.mjs, "Why the
+  first rungs are one request").
 
   Put it as the first thing inside <body>, and give body `position: relative`
-  in the site's CSS. It reads `params.signal` from the site config:
+  in the site's CSS. That is safe on a page of flowing content only. Where
+  anything under body is `position: absolute` and sized against the window (a
+  full-screen app, a game's canvas), a positioned body collapses it: there,
+  position body only inside <noscript>, and check the page with
+  `signal check-pages` before it is merged (sdk/web/ladder.mjs, "The ladder
+  must not change the page").
+
+  It reads `params.signal` from the site config:
 
     params:
       signal:
@@ -20,8 +31,9 @@
 {{- if gt (len $path) 1 }}{{ $path = strings.TrimSuffix "/" $path }}{{ end -}}
 {{- $base := printf "%s/v1/d?k=%s&p=%s" $ingest (.key | urlquery) ($path | urlquery) -}}
 <div data-signal-depth aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:1px;overflow:hidden;pointer-events:none;opacity:0">
-{{- range $at := seq 0 47 -}}
-<img src="{{ printf "%s&b=%d-%d" $base $at $at | safeURL }}" alt="" width="1" height="1"{{ if gt $at 0 }} loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer" style="{{ printf "position:absolute;left:0;top:%dpx" (mul $at 200) | safeCSS }}">
+<img src="{{ printf "%s&b=0-13" $base | safeURL }}" alt="" width="1" height="1" decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;top:0px">
+{{- range $at := seq 14 47 -}}
+<img src="{{ printf "%s&b=%d-%d" $base $at $at | safeURL }}" alt="" width="1" height="1" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="{{ printf "position:absolute;left:0;top:%dpx" (mul $at 200) | safeCSS }}">
 {{- end -}}
 <img src="{{ printf "%s&e=1" $base | safeURL }}" alt="" width="1" height="1" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;bottom:0">
 </div>
